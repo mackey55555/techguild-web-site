@@ -1,6 +1,8 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import type { Hackathon } from '@/lib/cms'
 import { ApplyButton, statusLabel } from '@/components/hackathon/hackathon-apply-button'
+import { getHackathonReport } from '@/lib/hackathon-reports'
 
 export function HackathonHero({ hackathon }: { hackathon: Hackathon }) {
   const facts = [
@@ -102,16 +104,26 @@ export function HackathonHero({ hackathon }: { hackathon: Hackathon }) {
               <p className="text-base font-bold mb-4" style={{ color: 'var(--forest)' }}>
                 このハッカソンは終了しました。ご参加いただいたみなさま、ありがとうございました。
               </p>
-              {hackathon.connpassUrl && (
-                <a
-                  href={hackathon.connpassUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline-forest inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border-[1.5px] text-sm font-bold"
-                >
-                  connpass のイベントページを見る
-                </a>
-              )}
+              <div className="flex flex-wrap gap-3">
+                {getHackathonReport(hackathon.slug) && (
+                  <Link
+                    href={`/hackathon/${hackathon.slug}/report`}
+                    className="btn-forest inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border-[1.5px] text-sm font-bold"
+                  >
+                    開催レポートを見る
+                  </Link>
+                )}
+                {hackathon.connpassUrl && (
+                  <a
+                    href={hackathon.connpassUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline-forest inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border-[1.5px] text-sm font-bold"
+                  >
+                    connpass のイベントページを見る
+                  </a>
+                )}
+              </div>
             </>
           ) : (
             <>
