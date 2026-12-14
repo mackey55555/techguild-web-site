@@ -136,7 +136,16 @@ function SponsorCard({ sponsor }: { sponsor: Sponsor }) {
   )
 }
 
-export function HackathonSponsors({ hackathon }: { hackathon: Hackathon }) {
+// heading / lead は開催レポートなど、別ページで文言を差し替えて使うときに渡す
+export function HackathonSponsors({
+  hackathon,
+  heading,
+  lead,
+}: {
+  hackathon: Hackathon
+  heading?: string
+  lead?: string
+}) {
   // 締切を過ぎたら申し込みボタンは出さず、募集文だけ残す
   const acceptingSponsors = isBeforeDeadline(hackathon.sponsorDeadline)
   const deadlineLabel = hackathon.sponsorDeadline
@@ -162,11 +171,19 @@ export function HackathonSponsors({ hackathon }: { hackathon: Hackathon }) {
           Sponsors
         </p>
         <h2
-          className="font-serif font-black leading-tight mb-12 reveal-clip"
+          className={`font-serif font-black leading-tight reveal-clip ${lead ? 'mb-6' : 'mb-12'} ${heading ? 'text-balance' : ''}`}
           style={{ fontSize: 'clamp(26px, 4.5vw, 52px)', color: 'var(--forest)' }}
         >
-          {groups.length > 0 ? '協賛企業' : '協賛企業を募集しています'}
+          {heading ?? (groups.length > 0 ? '協賛企業' : '協賛企業を募集しています')}
         </h2>
+        {lead && (
+          <p
+            className="max-w-3xl text-base md:text-lg leading-loose mb-12 reveal"
+            style={{ color: 'var(--forest)' }}
+          >
+            {lead}
+          </p>
+        )}
 
         {groups.map((g) => (
           <div key={g.tier} className="mb-12 last:mb-0">

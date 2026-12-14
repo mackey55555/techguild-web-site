@@ -5,7 +5,7 @@ const DAY_LABEL: Record<TimetableItem['day'], string> = {
   day2: 'Day 2',
 }
 
-function DayColumn({
+export function DayColumn({
   day,
   items,
   dateLabel,
