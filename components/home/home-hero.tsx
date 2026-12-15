@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CONNPASS_GROUP_URL } from '@/lib/connpass'
 
 export function HomeHero() {
   return (
@@ -41,6 +42,12 @@ export function HomeHero() {
               <br />
               <span style={{ color: 'var(--gold)' }}>{'一緒に育てる。'}</span>
             </h1>
+            <p
+              className="mt-8 md:mt-10 max-w-2xl text-base md:text-lg leading-relaxed font-medium reveal"
+              style={{ color: 'var(--forest)' }}
+            >
+              TechGuildは、岡山のエンジニアコミュニティです。毎月のイベントやハッカソンを開催しています。現役エンジニアも、学生も、初学者も歓迎です。
+            </p>
           </div>
 
           {/* Right: Sub content */}
@@ -54,19 +61,27 @@ export function HomeHero() {
             </p>
 
             {/* CTA Stamps */}
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-4">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap lg:flex-col gap-4">
               <Link
                 href="/students"
-                className="inline-block px-6 py-3 font-bold text-sm text-center cta-stamp-gold"
+                className="inline-block px-6 py-3 font-bold text-sm text-center whitespace-nowrap sm:flex-auto cta-stamp-gold"
               >
                 {'学生として参加する'}
               </Link>
               <Link
                 href="/companies"
-                className="inline-block px-6 py-3 font-bold text-sm text-center cta-stamp-forest"
+                className="inline-block px-6 py-3 font-bold text-sm text-center whitespace-nowrap sm:flex-auto cta-stamp-forest"
               >
                 {'企業として関わる'}
               </Link>
+              <a
+                href={CONNPASS_GROUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-6 py-3 font-bold text-sm text-center whitespace-nowrap sm:flex-auto cta-stamp-white"
+              >
+                {'エンジニアとして参加する'}
+              </a>
             </div>
           </div>
         </div>

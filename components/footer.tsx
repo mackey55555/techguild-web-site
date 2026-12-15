@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ExternalLink } from 'lucide-react'
 
 function XIcon({ size = 20 }: { size?: number }) {
   return (
@@ -21,6 +20,7 @@ const navLinks = [
   { href: '/', label: 'ホーム' },
   { href: '/about', label: '私たちについて' },
   { href: '/activities', label: '活動内容' },
+  { href: '/hackathon', label: 'ハッカソン' },
   { href: '/students', label: '学生の方へ' },
   { href: '/companies', label: '企業の方へ' },
 ]
@@ -51,7 +51,7 @@ export function Footer() {
               className="h-10 md:h-12 w-auto mb-4"
             />
             <p className="text-sm leading-relaxed max-w-xs opacity-70" style={{ color: 'var(--cream)' }}>
-              ハッカソンと月次座談会を通じて、<br />学生と企業が共に成長するコミュニティ。
+              岡山を拠点に、ハッカソンと月次イベントを通じて、エンジニア・学生・企業が共に成長するコミュニティ。
             </p>
           </div>
 
@@ -85,14 +85,7 @@ export function Footer() {
               >
                 <XIcon size={20} />
               </a>
-              <a
-                href="#"
-                aria-label="Discord"
-                className="opacity-70 hover:opacity-100 transition-opacity"
-                style={{ color: 'var(--cream)' }}
-              >
-                <ExternalLink size={20} />
-              </a>
+              {/* Discord は公開用の招待URLが決まるまで載せない */}
             </div>
           </div>
         </div>

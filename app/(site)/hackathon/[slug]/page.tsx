@@ -11,6 +11,7 @@ import { HackathonSponsors } from '@/components/hackathon/hackathon-sponsors'
 import { HackathonFaq } from '@/components/hackathon/hackathon-faq'
 import { HackathonCta } from '@/components/hackathon/hackathon-cta'
 import { getHackathon, getHackathons } from '@/lib/cms'
+import { pageMetadata } from '@/lib/site-metadata'
 
 export const revalidate = 300
 
@@ -33,21 +34,15 @@ export async function generateMetadata({
     hackathon.catchCopy ||
     `${hackathon.dateLabel}／${hackathon.venueName}で開催するハッカソンです。`
 
-  return {
+  return pageMetadata({
     title: `${title} | TechGuild`,
+    ogTitle: title,
     description,
-    openGraph: {
-      title,
-      description,
-      type: 'article',
-      locale: 'ja_JP',
-      images: hackathon.heroImage ? [hackathon.heroImage] : undefined,
-    },
-    // サイト共通の twitter-image より、イベントのバナーを優先する
-    twitter: hackathon.heroImage
-      ? { card: 'summary_large_image', title, description, images: [hackathon.heroImage] }
-      : undefined,
-  }
+    path: `/hackathon/${slug}`,
+    type: 'article',
+    // サイト共通の OGP 画像より、イベントのバナーを優先する
+    images: hackathon.heroImage ? [hackathon.heroImage] : undefined,
+  })
 }
 
 export default async function HackathonPage({

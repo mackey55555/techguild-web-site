@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/site-metadata'
 import Link from 'next/link'
 import { ScrollRevealProvider } from '@/components/scroll-reveal-provider'
 import { statusLabel } from '@/components/hackathon/hackathon-apply-button'
@@ -7,11 +7,12 @@ import { CONNPASS_GROUP_URL } from '@/lib/connpass'
 
 export const revalidate = 300
 
-export const metadata: Metadata = {
-  title: 'ハッカソン | TechGuild',
+export const metadata = pageMetadata({
+  title: 'ハッカソン｜岡山のエンジニアコミュニティ TechGuild',
   description:
-    'TechGuildが開催するハッカソンの一覧です。学生と社会人が混ざったチームで、短期集中でつくりきります。',
-}
+    '岡山のエンジニアコミュニティ TechGuild が開催するハッカソンの一覧です。学生と社会人が混ざったチームで、短期集中でつくりきります。',
+  path: '/hackathon',
+})
 
 export default async function HackathonIndexPage() {
   const hackathons = await getHackathons()
