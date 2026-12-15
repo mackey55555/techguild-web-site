@@ -27,7 +27,7 @@ export const companyInquirySchema = z.object({
     .email('正しいメールアドレスを入力してください')
     .max(200, '200文字以内で入力してください'),
   purpose: z.enum(['sponsor', 'recruit', 'speaker', 'media', 'other'], {
-    errorMap: () => ({ message: '用途を選択してください' }),
+    error: '用途を選択してください',
   }),
   message: z
     .string()
