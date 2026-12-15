@@ -28,9 +28,9 @@ export function HomeHero() {
           {/* Left: Headline */}
           <div className="lg:col-span-8">
             <h1
-              className="font-serif font-black leading-none text-balance reveal"
+              // 最長の行「一緒に育てる。」（7文字）が折り返さないよう、列幅に収まる文字サイズにしている
+              className="font-serif font-black leading-none whitespace-nowrap reveal text-[length:min(max(52px,10vw),calc((100vw-48px)/7))] lg:text-[length:min(8.5vw,112px)]"
               style={{
-                fontSize: 'clamp(52px, 10vw, 128px)',
                 color: 'var(--forest)',
                 letterSpacing: '-0.02em',
               }}
