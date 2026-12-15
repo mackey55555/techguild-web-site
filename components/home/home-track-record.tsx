@@ -59,7 +59,7 @@ export function HomeTrackRecord({
 }) {
   return (
     <section
-      className="relative py-20 md:py-28 px-6 md:px-10"
+      className="relative overflow-hidden py-20 md:py-28 px-6 md:px-10"
       style={{ backgroundColor: 'var(--forest)' }}
     >
       {/* Decorative bg text */}
