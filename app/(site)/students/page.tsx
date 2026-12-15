@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/site-metadata'
 import { ScrollRevealProvider } from '@/components/scroll-reveal-provider'
 import { StudentsHero } from '@/components/students/students-hero'
 import { StudentsWhyJoin } from '@/components/students/students-why-join'
@@ -10,10 +10,12 @@ import { getConnpassUpcomingEvents } from '@/lib/connpass'
 
 export const revalidate = 3600
 
-export const metadata: Metadata = {
-  title: '学生の方へ | TechGuild',
-  description: '本物のプロダクト開発を経験しよう。TechGuildは地域企業の課題を解決しながら、実践的なスキルを身につける場所です。',
-}
+export const metadata = pageMetadata({
+  title: '学生の方へ｜岡山のITコミュニティ TechGuild',
+  description:
+    '岡山でプログラミングや開発を実践したい学生へ。現役エンジニアと一緒に、ハッカソンや座談会に参加できます。未経験でも歓迎です。',
+  path: '/students',
+})
 
 export default async function StudentsPage() {
   const [voices, connpassEvents] = await Promise.all([

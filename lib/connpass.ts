@@ -42,7 +42,8 @@ function parseEntries(xml: string): ConnpassEvent[] {
       extract(block, /<summary\b[^>]*>([\s\S]*?)<\/summary>/)
     )
     if (!title || !rawUrl) continue
-    const url = sanitizeConnpassUrl(rawUrl)
+    // href 属性の値も XML としてエスケープされている（&amp; など）ので、URL として使う前に戻す
+    const url = sanitizeConnpassUrl(decodeEntities(rawUrl))
     if (!url) continue
     const { startedAt, endedAt } = parseEventDates(summary)
     results.push({ title, url, startedAt, endedAt })

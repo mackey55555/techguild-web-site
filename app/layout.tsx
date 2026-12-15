@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { SITE_NAME, SITE_URL } from '@/lib/site-metadata'
 import './globals.css'
 
 const playfair = Playfair_Display({
@@ -15,17 +16,10 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700', '800'],
 })
 
-// OGP 画像（ハッカソンのバナー等）を絶対URLに解決するための基点。
-// Vercel では VERCEL_PROJECT_PRODUCTION_URL が自動で入る。独自ドメインの場合は
-// NEXT_PUBLIC_SITE_URL に https://... を設定する。
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'http://localhost:3000')
-
+// canonical や OGP 画像を絶対URLに解決する基点は本番ドメインに固定する。
+// canonical はページごとに設定し、ここには書かない（全ページに継承させないため）。
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: 'TechGuild — 学生と企業が、地域のITを一緒に育てる。',
   description:
     'TechGuildは、学生と企業が対等なパートナーとして共に学び、共につくるコミュニティです。ハッカソンや月次座談会・ディナーイベントを通じて、地域のIT人材育成を一緒に推進しています。',
@@ -34,6 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'TechGuild',
     description: '学生と企業が、地域のITを一緒に育てる。',
+    siteName: SITE_NAME,
     locale: 'ja_JP',
     type: 'website',
   },

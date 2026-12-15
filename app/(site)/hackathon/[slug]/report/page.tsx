@@ -13,6 +13,7 @@ import { ReportVoices } from '@/components/hackathon-report/report-voices'
 import { ReportCta } from '@/components/hackathon-report/report-cta'
 import { getHackathon } from '@/lib/cms'
 import { getHackathonReport, getHackathonReportSlugs } from '@/lib/hackathon-reports'
+import { pageMetadata } from '@/lib/site-metadata'
 
 export const revalidate = 300
 
@@ -29,12 +30,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const { metaTitle: title, metaDescription: description, ogImage } = report
 
-  return {
+  return pageMetadata({
     title: `${title} | TechGuild`,
+    ogTitle: title,
     description,
-    openGraph: { title, description, type: 'article', locale: 'ja_JP', images: [ogImage] },
-    twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
-  }
+    path: `/hackathon/${slug}/report`,
+    type: 'article',
+    images: [ogImage],
+  })
 }
 
 export default async function HackathonReportPage({ params }: Props) {
